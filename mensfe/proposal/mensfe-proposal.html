@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensfe Relaunch Proposal — December 2026</title>
+<meta name="description" content="Proposal to secure, modernise and grow Mensfe, the men's fertility forum: platform migration, security, technical SEO, content, authority and AI visibility.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14232A;--ink2:#45535A;--muted:#5C6970;--line:#DCE2E3;--soft:#F2F5F5;--brand:#1D5866;--brand-d:#133F4A;--brandtint:#E3EEF0;--gold:#E8A93C;--goldtint:#FBF1DD;--goldtext:#7A4B0E;
+--crit:#A4221B;--crit-t:#FBE9E7;--high:#9A4100;--high-t:#FDF0E2;--med:#6E5600;--med-t:#FBF4D9;--ok:#1E6B3A;--ok-t:#E3F2E8}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{margin:0;background:#E9ECEE;color:var(--ink);font:400 10.5pt/1.58 "IBM Plex Sans",system-ui,sans-serif}
+.page{background:#fff;max-width:210mm;margin:0 auto;padding:18mm 16mm}
+@media screen{.page{margin:24px auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}}
+@media screen and (max-width:700px){.page{padding:20px 16px;margin:0}.stats,.cols,.cols3,.dirs,.meta{grid-template-columns:1fr !important}table{font-size:9pt}}
+@media print{body{background:#fff}.page{padding:0;margin:0;max-width:none;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);line-height:1.2}
+h1{font-size:32pt;margin:0 0 6mm;letter-spacing:-.01em}
+h2{font-size:18pt;margin:11mm 0 4mm;padding-top:2.5mm;border-top:2px solid var(--ink);break-after:avoid}
+h3{font-size:12.5pt;margin:6mm 0 2mm;break-after:avoid}
+p{margin:0 0 3mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1.2mm}
+a{color:var(--brand)}
+strong{font-weight:600}
+.eyebrow{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:8.5pt;color:var(--brand);margin:0 0 3mm}
+.cover{min-height:252mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+.cover .band{background:var(--brand-d);color:#fff;border-radius:4mm;padding:10mm 10mm 9mm;margin-bottom:8mm}
+.cover .band h1{color:#fff;margin:0 0 4mm}
+.cover .band p{color:#D3E3E6;font-size:12.5pt;max-width:150mm;margin:0}
+.cover .band .eyebrow{color:#F2C877}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;border-top:1px solid var(--line);padding-top:5mm;font-size:9.5pt}
+.meta b{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0 5mm}
+.stat{border:1px solid var(--line);border-radius:3mm;padding:4mm;break-inside:avoid}
+.stat .n{font-family:"Source Serif 4",serif;font-size:21pt;font-weight:700;line-height:1}
+.stat .l{font-size:8.5pt;color:var(--ink2);margin-top:1.5mm}
+.note{background:var(--soft);border-radius:3mm;padding:4mm 5mm;font-size:9.5pt;color:var(--ink2);break-inside:avoid;margin:3mm 0}
+.callout{background:var(--goldtint);border-radius:3mm;padding:4mm 5mm;font-size:10pt;break-inside:avoid;margin:3mm 0}
+.callout.red{background:var(--crit-t)}
+.tag{display:inline-block;font-size:7.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.6mm 2mm;border-radius:1.5mm;white-space:nowrap}
+.t-crit{background:var(--crit-t);color:var(--crit)}.t-high{background:var(--high-t);color:var(--high)}.t-med{background:var(--med-t);color:var(--med)}.t-ok{background:var(--ok-t);color:var(--ok)}.t-na{background:var(--soft);color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:2mm 0 4mm}
+th{text-align:left;font-size:7.8pt;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1.5px solid var(--ink);padding:1.6mm 2mm;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:2mm;vertical-align:top}
+tr{break-inside:avoid}
+td.num,th.num{text-align:right;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.box{border:1px solid var(--line);border-radius:3mm;padding:4mm 5mm;break-inside:avoid}
+.box h3{margin-top:0}
+.bar{display:flex;align-items:center;gap:3mm;font-size:9pt;margin:1.6mm 0}
+.bar .lab{width:38mm;flex-shrink:0}
+.bar .track{flex:1;height:4.5mm;background:var(--soft);border-radius:1mm;overflow:hidden}
+.bar .fill{height:100%;background:var(--brand)}
+.bar .fill.me{background:var(--crit)}
+.bar .val{width:12mm;text-align:right;font-weight:600}
+.stack{display:flex;height:7mm;border-radius:1.5mm;overflow:hidden;margin:2mm 0}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:8pt;font-weight:600}
+.legend{display:flex;gap:5mm;font-size:8.5pt;color:var(--ink2);flex-wrap:wrap}
+.legend i{display:inline-block;width:3mm;height:3mm;border-radius:.6mm;margin-right:1.2mm;vertical-align:middle}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.dirs figure{margin:0;border:1px solid var(--line);border-radius:3mm;overflow:hidden;break-inside:avoid}
+.dirs img{display:block;width:100%;height:46mm;object-fit:cover;object-position:top}
+.dirs figcaption{padding:2.5mm 3.5mm;font-size:8.8pt;color:var(--ink2)}
+.dirs figcaption b{display:block;color:var(--ink);font-size:10pt}
+.rec{outline:2.5px solid var(--gold);outline-offset:-1px}
+.phase{border-top:3px solid var(--brand);padding-top:3mm;break-inside:avoid}
+.phase h3{margin-top:0}
+.phase .when{font-size:8.5pt;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:.05em}
+.gantt td{padding:1.4mm 1mm;font-size:8.3pt}
+.gantt td.g{background:var(--brand);}
+.gantt td.g2{background:#7FA8B1}
+.gantt td.e{background:transparent}
+.gantt th{font-size:7pt;text-align:center;padding:1mm}
+.brk{break-before:page}
+.check li{list-style:none;position:relative;padding-left:5mm}
+.check{padding-left:0}
+.check li::before{content:"";position:absolute;left:0;top:1.6mm;width:2.6mm;height:2.6mm;border:1.5px solid var(--brand);border-radius:.6mm}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:8mm}
+.sig div{border-top:1px solid var(--ink);padding-top:2mm;font-size:9pt;color:var(--ink2)}
+.small{font-size:8.8pt;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main class="page">
+
+<section class="cover">
+<div>
+<div class="band">
+<p class="eyebrow">Proposal · Prepared for Mensfe</p>
+<h1>Relaunching Mensfe: a secure, modern forum that men can find</h1>
+<p>A complete plan to move mensfe.net from its 2007-era site and forum to a safe, mobile-friendly community that ranks in Google, is recommended by AI assistants, and keeps every member, post and story that makes Mensfe valuable.</p>
+</div>
+<div class="stats">
+<div class="stat"><div class="n" style="color:var(--crit)">0</div><div class="l">pages our crawlers could load on 7 December 2026</div></div>
+<div class="stat"><div class="n" style="color:var(--crit)">19</div><div class="l">UK keywords ranked (1 in the top 10)</div></div>
+<div class="stat"><div class="n" style="color:var(--crit)">74%</div><div class="l">of linking websites are spam</div></div>
+<div class="stat"><div class="n" style="color:var(--ok)">18+</div><div class="l">years of genuine men's stories to build on</div></div>
+</div>
+</div>
+<div>
+<div class="meta">
+<div><b>Prepared for</b>Mensfe (mensfe.net)<br>Pip Reilly &amp; Rob Barlow</div>
+<div><b>Prepared by</b>[Your agency name]<br>[Contact name, email, phone]</div>
+<div><b>Date</b>7 December 2026<br>Valid for 30 days</div>
+</div>
+</div>
+</section>
+
+<h2>1. Summary</h2>
+<p>Mensfe has something most health websites would envy: a real community, founded by a fertility counsellor and a medical scientist who has lived with azoospermia, with years of honest discussion by men about a subject they rarely talk about anywhere else. That is exactly the kind of first-hand content Google and AI assistants now look for.</p>
+<p>The problem is that almost nobody can find it. Our audit found that the site is <strong>not reliably reachable</strong> by search engine crawlers, has <strong>no SSL certificate</strong>, is <strong>not mobile-friendly</strong>, runs on <strong>outdated code</strong>, and has picked up <strong>over a hundred spam links</strong> in the past 16 months. Third-party data shows Mensfe ranking for only 19 search terms in the UK, while thousands of men search every month for the exact topics the forum covers.</p>
+
+<h3>What we propose</h3>
+<ol>
+<li><strong>Secure and stabilise</strong> the site: fix crawler access, install SSL, consolidate the two domains, set up backups, monitoring and analytics.</li>
+<li><strong>Rebuild the experience</strong> on an upgraded, mobile-friendly forum using one of four designs already prepared for you, keeping every member, post and URL.</li>
+<li><strong>Fix technical and on-page SEO</strong> so every forum topic and information guide can be found, understood and trusted by Google.</li>
+<li><strong>Clean up and rebuild authority</strong>: neutralise the spam links and earn links and mentions from the organisations that matter in UK fertility support.</li>
+<li><strong>Grow the community</strong> with content built around what men actually search for, and make Mensfe a source AI assistants cite.</li>
+</ol>
+
+<div class="callout red"><strong>Most urgent:</strong> on 7 December 2026, two independent crawlers (ours and a commercial SEO crawler) could not load any page on mensfe.net, and in earlier testing the site only opened for us through a VPN. If Google's crawler meets the same barrier, pages will steadily drop out of search. This is the first thing we would investigate, in week one.</div>
+
+<h2 class="brk">2. Where Mensfe is today</h2>
+<p>We combined a review of the homepage source code and screenshots you supplied with independent data from commercial SEO tools (rankings, backlinks, authority and AI citations), collected on 7 December 2026.</p>
+
+<table>
+<thead><tr><th style="width:28%">Area</th><th style="width:13%">Status</th><th>What we found</th></tr></thead>
+<tbody>
+<tr><td>Crawler access</td><td><span class="tag t-crit">Critical</span></td><td>Both our test environment and a third-party crawler failed to load mensfe.net, www.mensfe.net and mensfe.co.uk. Cause unknown until we have hosting access (likely a firewall, geo-block or server issue).</td></tr>
+<tr><td>Security (SSL)</td><td><span class="tag t-crit">Critical</span></td><td>No SSL certificate. Every page, including forum login and registration, is served on insecure <code>http://</code> and labelled "Not secure" in browsers.</td></tr>
+<tr><td>Duplicate domain</td><td><span class="tag t-crit">Critical</span></td><td>mensfe.co.uk shows the same site, splitting authority and confusing search engines.</td></tr>
+<tr><td>Mobile experience</td><td><span class="tag t-crit">Critical</span></td><td>Fixed-width 2007 table layout with no mobile viewport. Google ranks sites on their mobile version.</td></tr>
+<tr><td>Analytics</td><td><span class="tag t-crit">Critical</span></td><td>The only tracking is Google's retired "urchin" script, which no longer collects data. No Search Console or Bing Webmaster Tools.</td></tr>
+<tr><td>Search visibility</td><td><span class="tag t-crit">Critical</span></td><td>19 UK keywords ranked; 1 in the top 10; third-party estimate of only a few organic visits a month. Indexed URLs are all <code>http://</code> and old-style forum links.</td></tr>
+<tr><td>Backlinks</td><td><span class="tag t-high">High</span></td><td>155 linking domains, of which 115 (74%) have a high spam score. 130 arrived since August 2025, 110 of them spam (casino, "buy backlinks" and link-network sites). Only about 22 are clean, including The Telegraph, MEL Magazine and Gateway Women.</td></tr>
+<tr><td>Authority</td><td><span class="tag t-high">High</span></td><td>Ahrefs Domain Rating 14, compared with 71–78 for the organisations that dominate this topic.</td></tr>
+<tr><td>AI visibility</td><td><span class="tag t-high">High</span></td><td>0 citations in Google AI Overviews in a sampled UK corpus; the NHS, Mumsnet, HFEA and Fertility Network UK are cited instead.</td></tr>
+<tr><td>On-page SEO</td><td><span class="tag t-high">High</span></td><td>No H1 or heading structure, no structured data, outdated meta tags with misspellings, key messages inside images, 12 slider images without alt text, thin homepage copy.</td></tr>
+<tr><td>Code &amp; platform</td><td><span class="tag t-high">High</span></td><td>HTML 4.01, ISO-8859-1, jQuery 1.10.1 (2013, known vulnerabilities), Dreamweaver scripts. Forum on Simple Machines Forum (SMF), version to be confirmed.</td></tr>
+<tr><td>Trust signals (E-E-A-T)</td><td><span class="tag t-high">High</span></td><td>Founders' credentials hidden on an About page; no authors, medical reviewers, dates or sources on health pages; © 2025 footer and a 2007 conference as homepage news.</td></tr>
+<tr><td>Community content</td><td><span class="tag t-ok">Strength</span></td><td>Forum topics already rank on their own, e.g. a topic at #5 for "what can make you infertile", with no optimisation at all.</td></tr>
+</tbody>
+</table>
+
+<div class="cols">
+<div class="box">
+<h3>Authority compared (Ahrefs Domain Rating)</h3>
+<div class="bar"><span class="lab">RESOLVE (US)</span><span class="track"><span class="fill" style="width:78%;display:block"></span></span><span class="val">78</span></div>
+<div class="bar"><span class="lab">Mumsnet</span><span class="track"><span class="fill" style="width:77%;display:block"></span></span><span class="val">77</span></div>
+<div class="bar"><span class="lab">Fertility Network UK</span><span class="track"><span class="fill" style="width:71%;display:block"></span></span><span class="val">71</span></div>
+<div class="bar"><span class="lab"><strong>mensfe.net</strong></span><span class="track"><span class="fill me" style="width:14%;display:block"></span></span><span class="val">14</span></div>
+<div class="bar"><span class="lab">mensfe.co.uk</span><span class="track"><span class="fill me" style="width:0%;display:block"></span></span><span class="val">0</span></div>
+<p class="small" style="margin-top:2mm">Scale 0–100. Source: Ahrefs, 7 Dec 2026.</p>
+</div>
+<div class="box">
+<h3>Who links to Mensfe (155 domains)</h3>
+<div class="stack"><div style="width:74%;background:var(--crit)">115 spam</div><div style="width:12%;background:#C9822F">18</div><div style="width:14%;background:var(--ok)">22</div></div>
+<div class="legend"><span><i style="background:var(--crit)"></i>High spam score</span><span><i style="background:#C9822F"></i>Moderate</span><span><i style="background:var(--ok)"></i>Clean</span></div>
+<p class="small" style="margin-top:3mm">34 sites link with the anchor text "High Quality Dofollow Backlinks… Premium PBN Network… Buy Backlinks Online Cheap". This looks like automated spam or negative SEO, not anything Mensfe did, but it needs managing.</p>
+</div>
+</div>
+
+<div class="note"><strong>About the "6.5 million visits in 2025" figure:</strong> the homepage quotes this number, but the site has no working analytics, and independent tools estimate very little search traffic. Server logs may count bots and crawlers. Before quoting it again we recommend replacing it with verified figures from Google Analytics 4 once installed.</div>
+
+<h2 class="brk">3. The opportunity</h2>
+<p>Men are searching. These are UK monthly search volumes (Google, last 12 months) for topics Mensfe already discusses every day. Mensfe ranks in the top 10 for none of them today.</p>
+<table>
+<thead><tr><th>Search topic (UK)</th><th class="num">Monthly searches</th><th>Where Mensfe can win</th></tr></thead>
+<tbody>
+<tr><td>Male infertility test / testing</td><td class="num">≈ 5,400</td><td>Guide: "Male fertility tests explained" + forum board</td></tr>
+<tr><td>Azoospermia</td><td class="num">≈ 2,400</td><td>Azoospermia hub: guide, FAQs and members' stories</td></tr>
+<tr><td>Sperm count test</td><td class="num">≈ 1,900</td><td>Semen analysis guide: "Understanding your results"</td></tr>
+<tr><td>Secondary infertility</td><td class="num">≈ 1,900</td><td>New guide + board for second-child infertility</td></tr>
+<tr><td>How to increase sperm count</td><td class="num">≈ 1,600</td><td>Evidence-based lifestyle guide (medically reviewed)</td></tr>
+<tr><td>Supplements for male infertility</td><td class="num">≈ 1,600</td><td>Balanced guide on what the evidence says</td></tr>
+<tr><td>Kallmann syndrome (male)</td><td class="num">≈ 1,300</td><td>Condition guide linked to hormone discussions</td></tr>
+<tr><td>Male infertility symptoms / signs</td><td class="num">≈ 880</td><td>"Signs of male infertility" guide</td></tr>
+<tr><td>Klinefelter syndrome symptoms</td><td class="num">≈ 880</td><td>Condition guide + support board</td></tr>
+<tr><td>Low sperm count</td><td class="num">≈ 880</td><td>Low sperm count hub</td></tr>
+<tr><td>Signs of low sperm count</td><td class="num">≈ 720</td><td>FAQ section within the hub</td></tr>
+<tr><td>Male infertility</td><td class="num">≈ 590</td><td>Homepage and "Male infertility" pillar page</td></tr>
+<tr><td>How to improve male infertility</td><td class="num">≈ 480</td><td>Pillar page section + community wisdom</td></tr>
+<tr><td>Azoospermia meaning / what is azoospermia</td><td class="num">≈ 430</td><td>Plain-English definition at the top of the guide</td></tr>
+</tbody>
+</table>
+<p class="small">Source: commercial keyword database, United Kingdom, 7 December 2026. Close variants (e.g. "male infertility test" and "tests for male infertility") are counted once.</p>
+
+<div class="cols">
+<div class="box"><h3>Why Mensfe can compete</h3>
+<ul>
+<li><strong>Lived experience.</strong> Google's quality guidelines reward first-hand experience on health topics. Mensfe's founders and members have it.</li>
+<li><strong>The male perspective.</strong> NHS and clinic pages explain the medicine; very few sources cover how it feels, what to ask, and how couples cope.</li>
+<li><strong>Forums are favoured.</strong> Google now shows "Discussions and forums" results, and AI assistants cite forums like Mumsnet heavily.</li>
+</ul></div>
+<div class="box"><h3>What holds it back today</h3>
+<ul>
+<li>Crawlers cannot reliably reach the site.</li>
+<li>No HTTPS, no mobile layout, no structured data.</li>
+<li>Expertise is invisible on the pages that need it.</li>
+<li>Low, spam-polluted authority.</li>
+</ul></div>
+</div>
+
+<h2>4. The new Mensfe: four design directions</h2>
+<p>We have already designed four directions for the new site, each with a forum index, board page, topic page and medical information page, all working on mobile. Full-size versions are supplied separately.</p>
+<div class="dirs">
+<figure><img src="../redesign/previews/a-home-hero.jpg" alt="Direction A Harbour homepage"><figcaption><b>A · Harbour</b>Bold and branded website front with the forum one click away.</figcaption></figure>
+<figure><img src="../redesign/previews/b-home-hero.jpg" alt="Direction B Clear homepage"><figcaption><b>B · Clear</b>Clean, clinical, app-like: a live topic feed is the homepage.</figcaption></figure>
+<figure><img src="../redesign/previews/c-home-hero.jpg" alt="Direction C Stories homepage"><figcaption><b>C · Stories</b>Warm and editorial, leading with members' stories.</figcaption></figure>
+<figure class="rec"><img src="../redesign/previews/d-home-hero.jpg" alt="Direction D Forum homepage, dark theme"><figcaption><b>D · Forum (recommended)</b>A true message board, modernised: the board index is the homepage, with dark and light themes.</figcaption></figure>
+</div>
+<p style="margin-top:4mm"><strong>Our recommendation is Direction D.</strong> It keeps the look and feel your members know, maps directly onto SMF's structure (so it is the fastest and lowest-risk to build), and puts the forum, Mensfe's real asset, at the centre. Members can switch between the dark and light themes.</p>
+
+<h3>Platform choice</h3>
+<table>
+<thead><tr><th style="width:24%">Option</th><th>Pros</th><th>Cons</th><th style="width:13%">Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>Upgrade SMF + custom theme</strong></td><td>Keeps all members, posts and passwords; lowest cost; free software; all four designs can be built as an SMF theme.</td><td>Fewer built-in modern features (reactions, notifications) without add-ons.</td><td><span class="tag t-ok">Recommended</span></td></tr>
+<tr><td>Migrate to XenForo</td><td>Polished, modern forum; strong SEO and mobile features; official SMF importer.</td><td>Licence cost; URL changes need careful redirects; members may need password resets.</td><td><span class="tag t-na">Option</span></td></tr>
+<tr><td>Migrate to Discourse</td><td>Very modern, great on mobile, strong notifications.</td><td>Different look from a classic forum; hosting cost; bigger change for long-standing members.</td><td><span class="tag t-na">Option</span></td></tr>
+</tbody>
+</table>
+<p class="small">We will confirm the recommendation after checking the current SMF version, database size, add-ons and hosting in the discovery phase.</p>
+
+<h2 class="brk">5. Scope of work</h2>
+<p>Eight workstreams, delivered in phases (section 6). Every item below is included unless marked optional.</p>
+
+<h3>5.1 Security, hosting and infrastructure</h3>
+<ul>
+<li><strong>Diagnose and fix crawler access</strong>: firewall, geo-blocking, server and DNS review so Google, Bing and AI crawlers can reach every public page.</li>
+<li><strong>SSL certificate</strong> (free Let's Encrypt or host-provided) for mensfe.net and www, with automatic renewal.</li>
+<li><strong>HTTPS everywhere</strong>: 301 redirects from every <code>http://</code> URL, HSTS, and fixing hard-coded insecure links and scripts.</li>
+<li><strong>One domain</strong>: permanently redirect mensfe.co.uk to www.mensfe.net, page for page.</li>
+<li><strong>Hosting review</strong>: assess the current host; if needed, move to modern managed hosting with current PHP and MySQL/MariaDB (cost estimate provided in discovery).</li>
+<li><strong>Protection</strong>: Cloudflare (free tier) or equivalent for CDN, firewall and bot protection; registration anti-spam for the forum.</li>
+<li><strong>Backups and monitoring</strong>: daily off-site backups of files and database, tested restores, uptime and SSL-expiry alerts.</li>
+<li><strong>Privacy compliance</strong>: cookie consent, updated privacy policy and terms. Members discuss health information, which is "special category" data under UK GDPR, so we recommend a short review with your data protection adviser.</li>
+</ul>
+
+<h3>5.2 Platform upgrade and migration</h3>
+<ul>
+<li>Full backup and a private <strong>staging copy</strong> of the site; nothing changes on the live site until you approve.</li>
+<li>Upgrade SMF to the current supported release and audit add-ons for security and compatibility.</li>
+<li>Move the 12 information guides, About, Mission, Patrons and Contact pages into the new design (inside the forum or a lightweight CMS section).</li>
+<li><strong>URL map and redirects</strong>: every old page (<code>.htm</code> pages, <code>index.php?topic=…</code>, <code>?board=…</code>) redirected to its new address so rankings and existing links carry over.</li>
+<li>All members, posts, private messages and attachments preserved; members keep their usernames and passwords.</li>
+<li>Member communications: announcement before launch, launch notice, and a "what's new" guide.</li>
+<li>Launch-day checklist and <strong>rollback plan</strong>; two weeks of intensive post-launch monitoring.</li>
+</ul>
+
+<h3>5.3 Design and theme build</h3>
+<ul>
+<li>Finalise the chosen direction across all key templates: forum index, board, topic, information page, search, login and registration, profile, private messages, and error pages.</li>
+<li>Build as a responsive, accessible SMF theme (WCAG 2.2 AA contrast and keyboard access), including dark and light variants if Direction D is chosen.</li>
+<li>Real text instead of text in images; licensed or original imagery replacing the current slider photos.</li>
+<li>Prominent "Join the forum" and "Read without an account" calls to action, recent topics on the homepage, and founder and trust sections.</li>
+</ul>
+
+<h3>5.4 Backend and performance optimisation</h3>
+<ul>
+<li>Current PHP version with OPcache; SMF caching enabled; database repair, optimisation and index review.</li>
+<li>Remove jQuery 1.10 and Dreamweaver scripts; defer remaining JavaScript; serve modern image formats (WebP/AVIF) with lazy loading.</li>
+<li>Compression, browser caching and CDN delivery of static files.</li>
+<li><strong>Core Web Vitals targets</strong> on mobile: LCP under 2.5 s, INP under 200 ms, CLS under 0.1.</li>
+</ul>
+
+<h3>5.5 Technical SEO</h3>
+<ul>
+<li>Google Search Console and Bing Webmaster Tools (Bing powers ChatGPT search and Copilot), with IndexNow for fast discovery of new topics.</li>
+<li>XML sitemaps for forum topics, boards and guides; clean <code>robots.txt</code> with a deliberate policy for AI crawlers.</li>
+<li>Search-friendly forum URLs; canonical tags; <code>noindex</code> on low-value pages (profiles, print views, search results, login).</li>
+<li>Structured data: <code>Organization</code>, <code>WebSite</code> with site search, <code>DiscussionForumPosting</code> on topics, <code>MedicalWebPage</code> on guides, <code>Person</code> for founders and reviewers, <code>BreadcrumbList</code> and <code>Book</code>.</li>
+<li>Google Analytics 4 with consent mode; conversion tracking for forum registrations and posts; a monthly dashboard.</li>
+<li>404 monitoring, redirect checks and crawl audits after launch.</li>
+</ul>
+
+<h3>5.6 On-page SEO and content</h3>
+<ul>
+<li>New titles, meta descriptions and heading structure for the homepage, every guide and every board.</li>
+<li><strong>Refresh the 12 information guides</strong>: answer-first structure, plain English, sources (NHS, NICE, HFEA, WHO), "written by", "medically reviewed by" and "last reviewed" details.</li>
+<li><strong>Topic hubs</strong> that join each guide to its forum board, e.g. Azoospermia hub: guide, FAQs, top discussions, success stories.</li>
+<li>New guides targeting the demand in section 3 (male fertility tests, secondary infertility, increasing sperm count, Klinefelter and Kallmann syndromes, supplements).</li>
+<li><strong>Community wisdom pages</strong>: summaries of the most valuable threads (with members' consent and anonymised quotes), e.g. "What to ask before micro-TESE".</li>
+<li>Founder author pages for Pip Reilly and Rob Barlow; a named medical review panel.</li>
+<li>Monthly content calendar: [2–4] new or refreshed pieces per month during the growth phase.</li>
+</ul>
+
+<h3>5.7 Off-page SEO and authority</h3>
+<ul>
+<li><strong>Spam link clean-up</strong>: review all 155 linking domains, document the spam, submit a Google disavow file for the clearly manipulative ones, and monitor monthly for new attacks.</li>
+<li><strong>Link reclamation</strong>: ask the existing good referrers (The Telegraph, MEL Magazine, Gateway Women, Robin Hadley and others) to update links to the new HTTPS addresses.</li>
+<li><strong>Partnerships and listings</strong>: Fertility Network UK (HIMfertility), British Infertility Counselling Association, iCSI, UK fertility clinics' patient-support pages, university researchers in male infertility.</li>
+<li><strong>Digital PR</strong>: founders' story and Pip Reilly's book <em>A Journey Through Male Infertility</em> for podcasts, press and expert comment around Men's Health Week (June), Fertility Awareness Week (autumn) and International Men's Day (19 November).</li>
+<li>Consistent profiles and directory listings (charity and health directories, social channels) with the same name and description.</li>
+</ul>
+
+<h3>5.8 AI visibility</h3>
+<ul>
+<li>Define the Mensfe "entity" consistently: one name, one description, structured data and a Wikidata entry.</li>
+<li>Write the core sentences AI assistants should repeat, and place them where AI reads them (homepage, About, meta descriptions, listings).</li>
+<li>Answer-first formatting on guides; <code>llms.txt</code>; AI crawler policy agreed with you.</li>
+<li>Monthly tracking of 10 key prompts across ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot, plus AI referral traffic in GA4.</li>
+</ul>
+
+<p class="small">Full detail of every finding is in the accompanying <strong>SEO Audit</strong> and <strong>AI Visibility Audit</strong> reports.</p>
+
+<h2 class="brk">6. Timeline</h2>
+<div class="cols3">
+<div class="phase"><p class="when">Weeks 1–2</p><h3>Phase 1 · Discover &amp; secure</h3><ul>
+<li>Access to hosting, domains, forum admin</li>
+<li>Diagnose crawler block</li>
+<li>SSL, HTTPS redirects, domain consolidation</li>
+<li>Backups, monitoring, GA4, Search Console, Bing</li>
+<li>Remove dead scripts; quick on-page fixes</li>
+</ul></div>
+<div class="phase"><p class="when">Weeks 3–10</p><h3>Phase 2 · Design, build &amp; migrate</h3><ul>
+<li>Confirm design direction and platform</li>
+<li>Staging site; SMF upgrade</li>
+<li>Theme build (all templates, mobile, a11y)</li>
+<li>Guides moved and refreshed</li>
+<li>URL map, redirects, structured data</li>
+<li>Performance tuning; testing</li>
+</ul></div>
+<div class="phase"><p class="when">Weeks 11–12, then monthly</p><h3>Phase 3 · Launch &amp; grow</h3><ul>
+<li>Member announcement; launch</li>
+<li>Post-launch monitoring and fixes</li>
+<li>Spam link clean-up and disavow</li>
+<li>Content calendar and topic hubs</li>
+<li>Outreach, partnerships, PR</li>
+<li>Monthly reporting</li>
+</ul></div>
+</div>
+
+<table class="gantt" style="margin-top:6mm">
+<thead><tr><th style="text-align:left;width:34%">Workstream</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th><th>W9</th><th>W10</th><th>W11</th><th>W12</th><th>M4+</th></tr></thead>
+<tbody>
+<tr><td>Security, SSL &amp; access</td><td class="g"></td><td class="g"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g2"></td></tr>
+<tr><td>Analytics &amp; Search Console</td><td class="g"></td><td class="g"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g2"></td></tr>
+<tr><td>Design sign-off</td><td class="e"></td><td class="e"></td><td class="g"></td><td class="g"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td></tr>
+<tr><td>Platform upgrade &amp; theme build</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td></tr>
+<tr><td>Content migration &amp; guide refresh</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="e"></td><td class="e"></td><td class="g2"></td></tr>
+<tr><td>Technical SEO &amp; redirects</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="e"></td><td class="g2"></td></tr>
+<tr><td>Testing &amp; launch</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="e"></td></tr>
+<tr><td>Link clean-up, outreach &amp; PR</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="g"></td><td class="g2"></td></tr>
+</tbody>
+</table>
+<p class="small">The timeline assumes access is provided in week 1 and design feedback within 5 working days of each review. "M4+" is the ongoing monthly growth phase.</p>
+
+<h2>7. How we protect the community during the move</h2>
+<div class="cols">
+<div class="box"><h3>No lost content</h3><p>Everything is built and tested on a private staging copy first. The live site stays untouched until launch, and a full backup is taken immediately before switching over.</p></div>
+<div class="box"><h3>No lost rankings</h3><p>Every old address is mapped to its new one with permanent redirects. We monitor Search Console daily for two weeks after launch and fix anything that slips.</p></div>
+<div class="box"><h3>No lost members</h3><p>Usernames, passwords, posts and private messages are preserved. Members get notice before launch and a short guide to what's new.</p></div>
+<div class="box"><h3>A way back</h3><p>If anything critical goes wrong at launch, the previous version can be restored within hours from the pre-launch backup.</p></div>
+</div>
+
+<h2 class="brk">8. How we will measure success</h2>
+<p>We will set baselines in the first month (once analytics and Search Console are working) and agree targets with you. These are the measures we will report on every month:</p>
+<table>
+<thead><tr><th>Measure</th><th>Today</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Site reachable by Google, Bing and AI crawlers</td><td>Failing (7 Dec 2026)</td><td>100% of public pages, verified in Search Console</td></tr>
+<tr><td>Pages on HTTPS with a valid certificate</td><td>0%</td><td>100% by end of week 2</td></tr>
+<tr><td>Mobile Core Web Vitals</td><td>Not measured</td><td>"Good" on all three metrics</td></tr>
+<tr><td>Spam linking domains handled</td><td>115 unmanaged</td><td>All reviewed, disavowed where appropriate, monitored monthly</td></tr>
+<tr><td>UK keywords ranked / in top 10</td><td>19 / 1</td><td>[Agree after baseline]: steady monthly growth, prioritising section 3 topics</td></tr>
+<tr><td>Organic search clicks (Search Console)</td><td>Unknown (no tracking)</td><td>[Agree after baseline]</td></tr>
+<tr><td>New forum registrations per month</td><td>Unknown</td><td>[Agree after baseline]</td></tr>
+<tr><td>Ahrefs Domain Rating</td><td>14</td><td>Upward trend from quality links in the UK fertility sector</td></tr>
+<tr><td>Citations in AI answers (10 tracked prompts)</td><td>0</td><td>Mensfe cited for its core support questions</td></tr>
+</tbody>
+</table>
+<p class="small">SEO results build over months, not weeks, and no one can honestly guarantee specific Google rankings. What we commit to is doing the work set out in this proposal to a high standard, reporting transparently and adjusting based on the data.</p>
+
+<h2>9. Investment</h2>
+<table>
+<thead><tr><th style="width:42%">Item</th><th>What's included</th><th class="num" style="width:18%">Fee</th></tr></thead>
+<tbody>
+<tr><td colspan="3" style="background:var(--soft);font-weight:600">One-off project (Phases 1–3)</td></tr>
+<tr><td>Phase 1 · Discover &amp; secure</td><td>Access audit, crawler fix, SSL, HTTPS, domain consolidation, backups, monitoring, analytics setup</td><td class="num">[£ —]</td></tr>
+<tr><td>Phase 2a · Design &amp; theme build</td><td>Chosen direction across all templates, responsive SMF theme, dark/light variants</td><td class="num">[£ —]</td></tr>
+<tr><td>Phase 2b · Platform upgrade &amp; migration</td><td>Staging, SMF upgrade, content migration, URL map and redirects, testing, launch</td><td class="num">[£ —]</td></tr>
+<tr><td>Phase 2c · Technical SEO &amp; performance</td><td>Structured data, sitemaps, canonicals, Core Web Vitals optimisation</td><td class="num">[£ —]</td></tr>
+<tr><td>Phase 2d · Content refresh</td><td>12 guides restructured, new titles and meta, founder pages, topic hubs</td><td class="num">[£ —]</td></tr>
+<tr><td><strong>Project total</strong></td><td></td><td class="num"><strong>[£ —]</strong></td></tr>
+<tr><td colspan="3" style="background:var(--soft);font-weight:600">Ongoing (from month 4, minimum [6] months)</td></tr>
+<tr><td>Growth retainer</td><td>[2–4] content pieces a month, outreach and PR, link monitoring, AI visibility tracking, monthly report and call</td><td class="num">[£ —] / month</td></tr>
+<tr><td>Care plan</td><td>Hosting management, security updates, backups, uptime monitoring, minor fixes</td><td class="num">[£ —] / month</td></tr>
+<tr><td colspan="3" style="background:var(--soft);font-weight:600">Third-party costs (paid directly by Mensfe, if needed)</td></tr>
+<tr><td>Hosting</td><td>Only if a move is recommended after the hosting review</td><td class="num">[£ —] / month</td></tr>
+<tr><td>Forum licence</td><td>Only if XenForo is chosen instead of SMF (SMF is free)</td><td class="num">[£ —]</td></tr>
+<tr><td>Medical reviewer</td><td>Independent clinical review of the information guides</td><td class="num">[£ —]</td></tr>
+</tbody>
+</table>
+<p class="small">Prices exclude VAT. Payment terms: [e.g. 40% on signing, 40% at design sign-off, 20% at launch; retainers monthly in advance].</p>
+
+<h2 class="brk">10. What we need from you</h2>
+<ul class="check">
+<li>Hosting control panel access (or the name of your hosting provider so we can arrange it)</li>
+<li>Domain registrar access for mensfe.net and mensfe.co.uk</li>
+<li>An administrator login for the forum (SMF)</li>
+<li>Any existing Google Analytics, Search Console or Google account access</li>
+<li>Your choice of design direction (we recommend D · Forum) and one main contact for feedback</li>
+<li>A medical reviewer, or approval for us to source one</li>
+<li>Approval of the member announcement before launch</li>
+<li>Consent process for featuring members' stories (we will draft it)</li>
+</ul>
+
+<h2>11. Next steps</h2>
+<ol>
+<li><strong>Review</strong> this proposal, the four design directions and the two audit reports.</li>
+<li><strong>Call</strong> with us to answer questions and confirm scope, design and platform.</li>
+<li><strong>Sign</strong> the agreement and share access; we start Phase 1 within [5] working days, beginning with the crawler access issue and SSL.</li>
+</ol>
+
+<div class="callout" style="margin-top:6mm"><strong>Our commitment:</strong> Mensfe's members trust it with things they often haven't told anyone else. Every change we make will protect that trust: their posts, their privacy and the community they've built.</div>
+
+<div class="sig">
+<div>For Mensfe<br><br>Name: ____________________<br>Date: ____________________</div>
+<div>For [Your agency name]<br><br>Name: ____________________<br>Date: ____________________</div>
+</div>
+
+<h2 class="brk">Appendix: audit method and sources</h2>
+<ul>
+<li><strong>Homepage review:</strong> full source code and rendered screenshots supplied by Mensfe (the site needs a VPN from our location).</li>
+<li><strong>Crawl test:</strong> 7 December 2026, from our environment and a commercial SEO crawler; neither could fetch mensfe.net or mensfe.co.uk.</li>
+<li><strong>Rankings and keyword demand:</strong> commercial search index, United Kingdom, 7 December 2026.</li>
+<li><strong>Backlinks:</strong> cross-engine backlink index, 155 referring domains, 222 backlinks, 7 December 2026.</li>
+<li><strong>Authority:</strong> Ahrefs Domain Rating, 7 December 2026.</li>
+<li><strong>AI visibility:</strong> Google AI Overview citation sample (UK), 7 December 2026; earlier manual prompt tests (October 2026).</li>
+<li><strong>Not yet verified:</strong> robots.txt, sitemap, Core Web Vitals, index coverage and SMF version. These need site access and are covered in Phase 1.</li>
+</ul>
+<p class="small">Third-party traffic and ranking figures are estimates and tend to undercount small sites; they are used here to show direction and scale, and will be replaced by Mensfe's own Search Console and Analytics data once installed.</p>
+
+</main>
+</body>
+</html>
